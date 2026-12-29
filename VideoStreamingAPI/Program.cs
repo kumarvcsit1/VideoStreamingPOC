@@ -3,7 +3,8 @@ using System.Net.Http.Headers;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddCors(o => o.AddPolicy("react", p => p
-    .WithOrigins("http://localhost:5173")
+    .WithOrigins("http://localhost:5173",
+        "https://video-streaming-client-yo27.onrender.com")
     .AllowAnyHeader()
     .AllowAnyMethod()
     .WithExposedHeaders("Content-Range", "Accept-Ranges", "Content-Length")));
