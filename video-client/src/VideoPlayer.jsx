@@ -1,11 +1,14 @@
 import { useEffect, useRef } from "react";
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+
 export default function VideoPlayer({ id }) {
   const videoRef = useRef(null);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+
     video.load();
     video.play().catch(() => {});
   }, [id]);
@@ -13,7 +16,7 @@ export default function VideoPlayer({ id }) {
   return (
     <video
       ref={videoRef}
-      src={`/api/video/${id}`}
+      src={`${API_BASE_URL}/api/video/${id}`}
       controls
       autoPlay
       preload="metadata"
@@ -23,7 +26,7 @@ export default function VideoPlayer({ id }) {
       style={{
         display: "block",
         width: "100%",
-        height: 506,           // fixed height (900 x 506 is about 16:9)
+        height: 506,
         objectFit: "contain",
         background: "#000",
         borderRadius: 8,
